@@ -12,6 +12,7 @@ const ui = {
   matchesPanel: document.querySelector("#matches-panel"),
   matchesToggle: document.querySelector("#matches-toggle"),
   filtersReset: document.querySelector("#filters-reset"),
+  priorityListDownload: document.querySelector("#priority-list-download"),
   filterSearch: document.querySelector("#filter-search"),
   filterEstate: document.querySelector("#filter-estate"),
   filterBlock: document.querySelector("#filter-block"),
@@ -205,6 +206,10 @@ function bindUIEvents() {
       syncFilterEstateBlockOptions();
       renderMatchesList();
     });
+  }
+
+  if (ui.priorityListDownload) {
+    ui.priorityListDownload.addEventListener("click", downloadPriorityList);
   }
 
   const syncAndRender = () => {
@@ -614,6 +619,7 @@ function sortUnits(rows, sortValue) {
 function renderMatchesList() {
   const matched = applyAdvancedFilters(state.allUnits);
   const shown = matched.slice(0, MAX_MATCHES_RENDER);
+  ui.priorityListDownload.disabled = matched.length === 0;
 
   ui.matchesCount.textContent = `${matched.length} 筆${matched.length > MAX_MATCHES_RENDER ? `（顯示前 ${MAX_MATCHES_RENDER} 筆）` : ""}`;
 
@@ -650,6 +656,28 @@ function renderMatchesList() {
     if (!unit) return;
     card.addEventListener("click", () => openModal(unit));
   });
+}
+
+function downloadPriorityList() {
+  const units = applyAdvancedFilters(state.allUnits);
+  if (!units.length) return;
+
+  const rows = units.map((unit) => {
+    const blockCode = String(unit.block).match(/Block\s*([A-Z0-9]+)/i)?.[1];
+    return blockCode ? `${blockCode}${unit.floor}${unit.unitNumber}` : null;
+  });
+  if (rows.includes(null)) {
+    console.error("Cannot create priority list: a matching unit has an unrecognized block.");
+    return;
+  }
+
+  const blob = new Blob(["\uFEFF", rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "priority-list.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
 function bindGridInteractions(rows) {
