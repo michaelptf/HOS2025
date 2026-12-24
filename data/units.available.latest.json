@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastUpdatedUtc": "2026-12-24T08:35:44Z",
-    "lastUpdatedHk": "2026-12-24 16:35 HKT",
+    "lastUpdatedUtc": "2026-12-24T16:16:27Z",
+    "lastUpdatedHk": "2026-12-25 00:16 HKT",
     "recordCount": 6926,
     "source": "price-list+daily-status-merge",
     "priceRecords": 6926,
@@ -9,8 +9,8 @@
     "mergedAvailableRecords": 6926
   },
   "metadata": {
-    "lastUpdatedUtc": "2026-12-24T08:35:44Z",
-    "lastUpdatedHk": "2026-12-24 16:35 HKT",
+    "lastUpdatedUtc": "2026-12-24T16:16:27Z",
+    "lastUpdatedHk": "2026-12-25 00:16 HKT",
     "sources": [
       {
         "estateKey": "kai-yeung",
